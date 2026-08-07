@@ -5,6 +5,10 @@ def project_get_obj(pk):
     dictfield = dict(pk=pk)
     return model_get_obj(Project, dictfield)
 
+def project_get_publish_objs():
+    dictfield = dict(to_publish=True)
+    return model_get_filter_objs(dictfield, objs=None, Model=Project)
+
 def project_get_all_objs():
     return model_get_all_objs(Project)
 
@@ -18,7 +22,7 @@ def project_get_all_frameworks(project_obj):
     return stack_obj.frameworks.all() if stack_obj else []
 
 def project_get_all_attachments_pair():
-    project_objs = project_get_all_objs()
+    project_objs = project_get_publish_objs()
     return { obj: project_get_all_attachments(obj) for obj in project_objs }
 
 def project_get_all_category_frameworkds_pair(project_obj):
