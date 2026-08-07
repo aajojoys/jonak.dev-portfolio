@@ -75,6 +75,10 @@ class Project(models.Model):
         null=True,
         blank=True,
     )
+    link = models.URLField(
+        null=True,
+        blank=True,
+    )
     tag = models.ForeignKey(
         'project.ProjectTag',
         on_delete=models.SET_NULL,
