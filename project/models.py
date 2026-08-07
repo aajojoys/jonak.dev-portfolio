@@ -6,6 +6,11 @@ from utility.model_utils import imagefield_rename_upload, imagefield_upload
 MEDIA_PROJECT_ATTACHMENT_RELATIVEPATH = "project/attachment"
 MEDIA_PROJECT_FRAMEWORK_RELATIVEPATH = "project/framework"
 
+THEME_NONE = "none"
+THEME_DARK = "dark"
+THEME_LIGHT = "light"
+THEME_CHOICES = [(THEME_DARK, 'Dark'), (THEME_LIGHT, 'Light')]
+
 # Create your models here.
 def upload_project_image(instance, filename):
     return imagefield_rename_upload(instance, filename, MEDIA_PROJECT_ATTACHMENT_RELATIVEPATH)
@@ -94,6 +99,12 @@ class ProjectAttachment(models.Model):
     )
     title = models.CharField(
         max_length=32,
+        null=True,
+        blank=True,
+    )
+    theme = models.CharField(
+        choices=THEME_CHOICES,
+        max_length=16,
         null=True,
         blank=True,
     )

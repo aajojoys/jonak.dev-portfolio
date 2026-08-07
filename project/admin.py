@@ -21,7 +21,7 @@ class ProjectAdmin(admin.ModelAdmin):
     list_filter = ['to_publish']
 
 class ProjectAttachmentAdmin(admin.ModelAdmin):
-    list_display = ('project__title', 'title', 'attachment',)
+    list_display = ('project__title', 'title', 'attachment', 'theme',)
     search_fields = ('title', 'project__title')
     list_filter = ['project__title']
 
