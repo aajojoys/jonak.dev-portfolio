@@ -34,6 +34,17 @@
     {% endwith %}
   {% endfor %}
   <br>
+  {% if project.link %}
+  <div class="title ts-title">
+    <div>
+      <span class="project-section-symbol">
+        <a class="project-link-a" href="{{ project.link }}"target="_blank">[↗]</a>
+      </span>
+    </div>
+    <span>&nbsp;<a class="project-link-a" href="{{ project.link }}" target="_blank">Live Demo</a></span>
+  </div>
+  {% endif %}
+
   <div class="title ts-title">
     <div class="show-option-ts">
       <span class="show-option-btn hide" title="Click to expand" data-key="project_desc">[+]</span>
