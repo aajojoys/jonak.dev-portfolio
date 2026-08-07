@@ -68,5 +68,23 @@
     <div class="desc hide">{{ project.summary|safe }} <span class="show-option-btn" title="Click for more" data-key="project_desc">[more]</span></div>
     <div class="desc show">{{ project.description|safe }} <span class="show-option-btn" title="Click for less" data-key="project_desc">[less]</span></div>
   </div>
+  {% if project.blogs.count %}
+  <div class="title ts-title">
+    <div>
+      <span class="project-section-symbol no-pointer-events">[☰]</span>
+    </div>
+    <span>&nbsp;Related Articles:</span>
+  </div>
+  <div class="desc ts-items show">
+    {% for blog in project.blogs.all %}
+      {% if blog.to_publish %}
+      <div class="project-section-item">
+        <a class="project-link-a" href="/blog/{{ blog.pk }}/" target="_blank">↗ {{ blog.title }}</a></li>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+  
 </div>
 {% endblock container %}
