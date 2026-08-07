@@ -22,10 +22,16 @@ const ID_TURNSTILE = "cf-turnstile";
 const TURNSTILE_RESPONSE = "cf-turnstile-response";
 const CLS_CONTAINER = ".container";
 const CLS_MODALOVERLAY_CONTAINER = ".modal-overlay";
+const CLS_THEME_FIXDARk = ".fix-dark";
+const CLS_THEME_FIXLIGHT = ".fix-light";
 let resume_widget_id = null;
 
 function set_session_theme(theme_val) {
     sessionStorage.setItem(SESSION_THEME_KEY, theme_val);
+}
+
+function get_session_theme() {
+    return sessionStorage.getItem(SESSION_THEME_KEY);
 }
 
 function set_theme_by_session() {
@@ -38,6 +44,20 @@ function set_theme_by_session() {
         show_elem(body_elem, CSS_THEMETOGGLE_DARK, CSS_THEMETOGGLE_LIGHT);
         set_session_theme(CSS_THEMETOGGLE_DARK);
     }
+    update_fixtheme();
+}
+
+function update_fixtheme_helper(elems, to_show) {
+    const func = to_show ? show_elem : hide_elem;
+    for (const elem of elems) { func(elem); }
+}
+
+function update_fixtheme() {
+    const fixdark_elems = document.querySelectorAll(CLS_THEME_FIXDARk);
+    const fixlight_elems = document.querySelectorAll(CLS_THEME_FIXLIGHT);
+    const is_dark = get_session_theme() == CSS_THEMETOGGLE_DARK;
+    update_fixtheme_helper(fixdark_elems, is_dark ? true : false);
+    update_fixtheme_helper(fixlight_elems, is_dark ? false : true);
 }
 
 function onclick_theme() {
@@ -47,6 +67,7 @@ function onclick_theme() {
     if (elem) { elem.addEventListener('click', () => {
         toggle_show_hide_elem(body_elem, CSS_THEMETOGGLE_DARK, CSS_THEMETOGGLE_LIGHT);
         set_session_theme(body_elem.classList.contains(CSS_THEMETOGGLE_DARK) ? CSS_THEMETOGGLE_DARK : CSS_THEMETOGGLE_LIGHT);
+        update_fixtheme();
     })}
 }
 
