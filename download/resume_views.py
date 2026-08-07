@@ -45,7 +45,7 @@ class ResumeDownloadView(View):
         res = FileResponse(
             open(RESUME_PATH, "rb"),
             as_attachment=True,
-            filename=f"resume_jona_{uuid.uuid4().hex[:8]}.pdf",
+            filename="resume_jonak.pdf",
         )
 
         res['X-Robots-Tag'] = "noindex, nofollow, noarchive"
