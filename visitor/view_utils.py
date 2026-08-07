@@ -1,7 +1,20 @@
+from pathlib import Path
+
 from visitor.model_utils import *
 from utility.general import get_client_ip, get_ip_info, is_localhost
 
 VISITOR_RECORD_EXEMPTED_PATH = ['/admin']
+VISITOR_RECORD_ALLOW_PATH = ['/', '/admin', '/about', '/blog', '/project', '/download', '/media']
+
+def visitor_to_restrict(request):
+    user_agent = request.headers.get("User-Agent", "")
+    if (not user_agent) or ('bot' in user_agent.lower()): return True
+    path = Path(request.path)
+    if len(path.parts) == 1: return False # ("/",)
+    path = str(f"/{path.parts[1]}")
+    path_length = len(path)
+    if path_length and (path[:path_length] not in VISITOR_RECORD_ALLOW_PATH): return True
+    return False
 
 def visitoripinfo_getorcreate(request):
     ipaddr_list = visitoripinfo_get_all_ipaddr()
