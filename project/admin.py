@@ -16,7 +16,7 @@ class ProjectTagAdmin(admin.ModelAdmin):
     search_fields = ('name',)
 
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('title', 'to_publish', 'tag', 'summary', 'description',)
+    list_display = ('title', 'to_publish', 'tag', 'summary',)
     search_fields = ('title',)
     list_filter = ['to_publish']
     filter_horizontal = ('blogs', )
