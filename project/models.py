@@ -88,6 +88,9 @@ class Project(models.Model):
     to_publish = models.BooleanField(
         default=True,
     )
+    blogs = models.ManyToManyField(
+        'blog.Blog',
+    )
 
     def __str__(self):
         return f"{self.title} ({self.pk})"
