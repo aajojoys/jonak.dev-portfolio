@@ -265,7 +265,7 @@ input[name="menu"]:hover + .menu-label {
 }
 
 .portrait img {
-  max-width: 100%;
+  max-width: 60%;
   max-height: 450px;
   width: auto;
   height: auto;
