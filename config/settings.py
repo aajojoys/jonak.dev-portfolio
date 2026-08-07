@@ -33,7 +33,7 @@ SECRET_KEY = DJANGO_SECRETKEY
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['jonak.dev', 'www.jonak.dev', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['jonak.dev', 'www.jonak.dev', 'localhost', '127.0.0.1', '192.168.100.14']
 CSRF_TRUSTED_ORIGINS = ["https://jonak.dev", "https://www.jonak.dev"]
 
 
@@ -146,7 +146,6 @@ STATICFILES_DIRS = [str(BASE_DIR.joinpath('static'))]
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # MEDIA_ROOT = str(BASE_DIR / 'media/files')
-STATIC_ROOT = '/var/www/jonak.dev/media'
 MEDIA_URL = '/media/'
 # for ip collection
 USE_X_FORWARDED_HOST = True
