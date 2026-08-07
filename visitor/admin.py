@@ -7,7 +7,7 @@ class VisitorInfoAdmin(admin.ModelAdmin):
     list_filter = ['visitor_ipinfo']
 
 class VisitorIpinfoAdmin(admin.ModelAdmin):
-    list_display = ('ip_addr', 'country', 'city', 'coordinate', 'org')
+    list_display = ('pk', 'ip_addr', 'country', 'city', 'coordinate', 'org')
 	
     @admin.display(ordering='ip_info')
     def country(self, obj):
