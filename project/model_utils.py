@@ -16,6 +16,15 @@ def project_get_all_attachments(project_obj):
     dictfield = dict(project=project_obj)
     return model_get_filter_objs(dictfield, Model=ProjectAttachment)
 
+def project_get_attachments_by_theme(project_obj):
+    res_theme = {}
+    pattachment_objs = project_get_all_attachments(project_obj)
+    for obj in pattachment_objs:
+        theme_key = obj.theme if obj.theme else THEME_NONE
+        res_theme.setdefault(theme_key, [])
+        res_theme[theme_key].append(obj)
+    return res_theme
+
 def project_get_all_frameworks(project_obj):
     dictfield = dict(project=project_obj)
     stack_obj = model_get_obj(Stack, dictfield)
@@ -23,7 +32,7 @@ def project_get_all_frameworks(project_obj):
 
 def project_get_all_attachments_pair():
     project_objs = project_get_publish_objs()
-    return { obj: project_get_all_attachments(obj) for obj in project_objs }
+    return { obj: project_get_attachments_by_theme(obj) for obj in project_objs }
 
 def project_get_all_category_frameworkds_pair(project_obj):
     framework_objs = project_get_all_frameworks(project_obj)
