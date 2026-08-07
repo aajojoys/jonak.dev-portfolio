@@ -12,18 +12,18 @@ class BlogTagAdmin(admin.ModelAdmin):
     search_fields = ('name',)
 
 class BlogAdmin(admin.ModelAdmin):
-    list_display = ('title', 'to_publish', 'category', 'create_dt', 'pk', 'summary',)
+    list_display = ('title', 'to_publish', 'category', 'create_dt', 'pk',)
     search_fields = ('title', 'summary',)
     list_filter = ['to_publish']
     filter_horizontal = ('tags',)
 
 class BlogAttachmentAdmin(admin.ModelAdmin):
-    list_display = ('blog__title', 'title', 'attachment')
+    list_display = ('blog__title', 'title', 'attachment', 'theme')
     search_fields = ('title', 'blog__title',)
     list_filter = ['blog__title']
 
 class BlogItemAdmin(admin.ModelAdmin):
-    list_display = ('blog', 'is_custom', 'order', 'tag_name', 'attr_value',)
+    list_display = ('order', 'blog', 'is_custom', 'order', 'tag_name', 'attr_value',)
     search_fields = ('blog__title',)
     list_filter = ['blog']
 
