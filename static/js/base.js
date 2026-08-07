@@ -21,7 +21,8 @@ const CLS_RESUME_LINK = ".resume-link";
 const ID_TURNSTILE = "cf-turnstile";
 const TURNSTILE_RESPONSE = "cf-turnstile-response";
 const CLS_CONTAINER = ".container";
-const CLS_MODALOVERLAY_CONTAINER = ".modal-overlay";
+const CLS_MODALOVERLAY = ".modal";
+const CLSNAME_NO_POINTER_EVENTS = "no-pointer-events";
 const CLS_THEME_FIXDARk = ".fix-dark";
 const CLS_THEME_FIXLIGHT = ".fix-light";
 let resume_widget_id = null;
@@ -82,10 +83,33 @@ function onclick_nav_menu() {
     if (toggle_elem) { toggle_elem.addEventListener("click", () => onclick_nav_menu_helper(toggle_elem)); }
 }
 
+function show_hide_all_pointers(to_show) {
+    /**
+     * show or hide pointer events (none) of HTML body element
+     *
+     * @param { bool } to_show: true to show pointer events; hide otherwise
+     *
+     */
+    const body_elem = get_client_element('body');
+    const is_present = body_elem.classList.contains(CLSNAME_NO_POINTER_EVENTS);
+    if (to_show && is_present) {
+        body_elem.classList.remove(CLSNAME_NO_POINTER_EVENTS);
+    } else if ((!to_show) && (!is_present)) {
+        body_elem.classList.add(CLSNAME_NO_POINTER_EVENTS);
+    }
+}
+
 function show_loader(to_show) {
-    const container_elem = get_client_element(CLS_CONTAINER);
-    const modal_elem = get_client_element(CLS_MODALOVERLAY_CONTAINER);
-    to_show ? show_hide_elem(modal_elem, container_elem) : show_hide_elem(container_elem, modal_elem);
+    /**
+     * show or hide loader modal
+     *
+     * @param { bool } to_show: true to show modal loader; hide otherwise
+     *
+     */
+    const modal_elem = get_client_element(CLS_MODALOVERLAY);
+    to_show ? show_elem(modal_elem) : hide_elem(modal_elem);
+    // showing loader pairs with pointer events hiding; hiding loader pairs with showing pointer events showing (Hence, !to_show)
+    show_hide_all_pointers(!to_show);
 }
 
 async function turnstile_on_success(token) {

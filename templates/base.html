@@ -25,9 +25,6 @@
     <script type="module" src="{% static 'dist/app.min.js' %}" defer></script>
   </head>
   <body>
-    <div class="modal-overlay hide">
-      <div class="modal"><img class="modal-img" src="{% static 'img/icons/loader.gif' %}"></div>
-    </div>
     <div class="container">
       <div class="nav-header sticky-top">
         <div class="nav-left">
@@ -82,6 +79,11 @@
       <div class="main">
       {% block container %}
       {% endblock container %}
+      </div>
+      <div id="loader-modal" class="modal overlay">
+        <div class="modal-loader">
+          <img class="loader" src="{% static 'img/icons/loader.gif' %}">
+        </div>
       </div>
     </div>
     {% block scripts %}
