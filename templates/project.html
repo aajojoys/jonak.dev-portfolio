@@ -10,10 +10,11 @@
   <div class="title">{{ project_title.value }}</div>
   <div class="title-desc">{{ project_title_desc.value|safe }}</div>
   <ul class="content-list">
-    {% for project, images in project_attachments.items %}
+    {% for project, theme_images_dict in project_attachments.items %}
     <li class="project content-list-item">
       <div class="content-list-item-attach">
-        <div class="gallery-slider">
+        {% for theme, images in theme_images_dict.items %}
+        <div class="gallery-slider {% if theme != no_theme %}fix-{{ theme }}{% endif %}">
           {% with images|length as size %}
             {% if size > 0 %}
               {% for img in images %}
@@ -34,6 +35,7 @@
             {% endif %}
           {% endwith %}
         </div>
+        {% endfor %}
       </div>
       <div class="content-list-item-text">
         <div class="content-list-item-text-title"><a href="{% url 'project_detail' project.pk %}"><span class="content-list-item-text-title-span">{{ project.title }}</span></a></div>

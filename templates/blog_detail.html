@@ -10,9 +10,10 @@
   <!-- <div class="title">{{ blog_detail_title.value }}</div> -->
   <div class="blog title">"{{ blog.title }}"</div>
   <div class="blog title-date">&mdash; {{ blog.create_dt|date:"M j, Y" }} &mdash;</div>
+  {% for theme, images in theme_images_dict.items %}
     {% with images|length as size %}
     {% if size > 0 %}
-      <div class="detail gallery-slider">
+      <div class="detail gallery-slider {% if theme != no_theme %}fix-{{ theme }}{% endif %}">
         {% for img in images %}
         <div class="gallery-slide {% if forloop.first %}show{% endif %}">
           <div class="gallery-slide-num">{{ forloop.counter }}/{{ size }}</div>
@@ -32,6 +33,7 @@
       </div>
     {% endif %}
     {% endwith %}
+  {% endfor %}
   <div class="title blog-content">
     {{ blog_contents|safe }}
   </div>

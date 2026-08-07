@@ -10,7 +10,7 @@
   <div class="title">{{ blog_title.value }}</div>
   <div class="title-desc">{{ blog_title_desc.value|safe }}</div>
   <ul class="content-list">
-    {% for blog, images in blog_attachments.items %}
+    {% for blog, theme_images_dict in blog_attachments.items %}
     <li class="blog content-list-item">
       <div class="blog content-list-item-text">
         <!-- <div class="content-list-item-text-category"><span>{{ blog.category.name }}</span></div> -->
@@ -19,7 +19,8 @@
         <div class="content-list-item-text-date">&mdash; {{ blog.create_dt|date:"M j, Y" }} &mdash;</div>
       </div>
       <div class="blog content-list-item-attach">
-        <div class="gallery-slider">
+        {% for theme, images in theme_images_dict.items %}
+        <div class="gallery-slider {% if theme != no_theme %}fix-{{ theme}}{% endif %}">
           {% with images|length as size %}
             {% if size > 0 %}
               {% for img in images %}
@@ -40,6 +41,7 @@
             {% endif %}
           {% endwith %}
         </div>
+        {% endfor %}
       </div>
     </li>
     {% endfor %}
