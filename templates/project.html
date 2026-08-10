@@ -38,7 +38,7 @@
         {% endfor %}
       </div>
       <div class="content-list-item-text">
-        <div class="content-list-item-text-title"><a href="{% url 'project_detail' project.pk %}"><span class="content-list-item-text-title-span">{{ project.title }}</span></a></div>
+        <div class="content-list-item-text-title"><a class="project-link-a" href="{% url 'project_detail' project.pk %}"><span class="content-list-item-text-title-span">{{ project.title }} [↗]</span></a></div>
         <div class="content-list-item-text-desc">{{ project.summary|safe }}</div>
       </div>
     </li>

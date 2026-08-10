@@ -14,7 +14,7 @@
     <li class="blog content-list-item">
       <div class="blog content-list-item-text">
         <!-- <div class="content-list-item-text-category"><span>{{ blog.category.name }}</span></div> -->
-        <div class="content-list-item-text-title"><a href="{% url 'blog_detail' blog.pk %}"><span class="content-list-item-text-title-span">{{ blog.title }}</span></a></div>
+        <div class="content-list-item-text-title"><a class="project-link-a" href="{% url 'blog_detail' blog.pk %}">{{ blog.title }} [↗]</a></div>
         <div class="content-list-item-text-desc">{{ blog.summary|safe }}</div>
         <div class="content-list-item-text-date">&mdash; {{ blog.create_dt|date:"M j, Y" }} &mdash;</div>
       </div>

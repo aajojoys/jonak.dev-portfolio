@@ -37,8 +37,7 @@
   {% if project.link %}
   <div class="title ts-title">
     <div>
-      <span class="project-section-symbol">
-        <a class="project-link-a" href="{{ project.link }}"target="_blank">[↗]</a>
+      <span class="project-section-symbol">[↗]
       </span>
     </div>
     <span>&nbsp;<a class="project-link-a" href="{{ project.link }}" target="_blank">Live Demo</a></span>
@@ -64,7 +63,7 @@
     </div>
     {% endfor %}
   </div>
-  <div class="show-option">
+  <div class="page-content show-option">
     <div class="desc hide">{{ project.summary|safe }} <span class="show-option-btn" title="Click for more" data-key="project_desc">[more]</span></div>
     <div class="desc show">{{ project.description|safe }} <span class="show-option-btn" title="Click for less" data-key="project_desc">[less]</span></div>
   </div>
