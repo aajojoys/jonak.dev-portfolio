@@ -1,4 +1,4 @@
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseNotFound
 
 from visitor.view_utils import visitor_to_restrict, visitorinfo_collect
 
@@ -7,7 +7,7 @@ class VisitorMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        if visitor_to_restrict(request): return HttpResponseForbidden()
+        if visitor_to_restrict(request): return HttpResponseNotFound()
         request.client_ip = visitorinfo_collect(request)
         response = self.get_response(request)
 
