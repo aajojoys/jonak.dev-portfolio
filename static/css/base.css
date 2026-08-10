@@ -143,6 +143,10 @@ body {
   color: var(--green);
 }
 
+.red {
+  color: var(--red);
+}
+
 .strong {
   color: var(--light-n-dark);
   font-size: 1.5rem;
@@ -150,7 +154,8 @@ body {
 }
 
 .strong-desc {
-  font-weight: 500;
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 
 .container {
@@ -242,7 +247,7 @@ input[name="menu"]:hover + .menu-label {
   animation: pulse 0.5s infinite ease-in-out alternate;
 }
 
-.main {
+.page-content {
   text-align: justify;
 }
 
@@ -291,14 +296,19 @@ input[name="menu"]:hover + .menu-label {
 
 .desc a, .project-link-a {
   color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s color 0.2s;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--light-n-dark-a);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s color 0.2s;
+  transition: text-decoration-thickness 0.2s color 0.2s;
 }
 
 .desc a:hover, .project-link-a:hover {
-    border-bottom-color: var(--light-n-dark);
-    color: var(--text);
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--text);
+  color: var(--text);
+  font-weight: bold;
 }
 
 .content-title {
@@ -315,6 +325,7 @@ input[name="menu"]:hover + .menu-label {
   font-size: 13px;
   width: 80%;
   margin: auto;
+  overflow: auto;
 }
 
 .table-div table {
@@ -324,6 +335,10 @@ input[name="menu"]:hover + .menu-label {
 
 .table-div th {
   color: var(--light-n-dark);
+}
+
+.table-div th, .table-div td {
+  padding: 0 10px;
 }
 
 .foot-note {
@@ -344,6 +359,10 @@ input[name="menu"]:hover + .menu-label {
   font-size: 0.8rem;
   cursor: pointer;
   color: var(--light-n-dark);
+}
+
+.show-option-btn {
+  cursor: pointer;
 }
 
 .show-option-btn:hover {
@@ -508,19 +527,6 @@ img.content-img {
   font-size: 0.8rem;
 }
 
-.content-list-item-text-title > a {
-  text-decoration: none;
-  color: var(--text);
-  z-index: 3;
-}
-
-.content-list-item-text-title-span:hover {
-  text-decoration: underline;
-  /* background: var(--light-n-dark-a); */
-  cursor: pointer;
-  font-weight: 600;
-}
-
 .content-list-item-text-desc {
   /* white-space: nowrap; */
   overflow: hidden;
@@ -670,4 +676,33 @@ img.content-img {
 
 .no-pointer-events {
     pointer-events: none;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    border-radius: 10px;
+    /* background: rgba(0,0,0,0.1); */
+    /* background: #f1f1f1; */
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb{
+    border-radius: 10px;
+    border: 1px solid var(--background);
+    /* background: rgba(0,0,0,0.2); */
+    background: #A9A9A9;
+}
+
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
+    /* background: rgba(0,0,0,0.4); */
+    background: #787878;
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--background);
 }
