@@ -8,3 +8,6 @@ db.sqlite3
 __pycache__
 /others
 .python-version
+.vscode
+run_npx.sh
+rename_remote.sh
